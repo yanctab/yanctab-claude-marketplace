@@ -2,3 +2,7 @@
 	path = plugins/ywflow-dev
 	url = https://github.com/yanctab/ywflow-claude-plugin
 	branch = main
+[submodule "plugins/skali-dev"]
+	path = plugins/skali-dev
+	url = https://github.com/yanctab/skali-claude-plugin
+	branch = main
