@@ -47,6 +47,45 @@
         "development",
         "local"
       ]
+    },
+    {
+      "name": "skali",
+      "description": "Workflow and guard rails for building skali platform and project repos with coding agents, via the just recipe contract",
+      "source": {
+        "source": "github",
+        "repo": "yanctab/skali-claude-plugin"
+      },
+      "version": "0.1.0",
+      "author": {
+        "name": "yanctab"
+      },
+      "category": "development",
+      "repository": "https://github.com/yanctab/skali-claude-plugin",
+      "homepage": "https://github.com/yanctab/skali-claude-plugin",
+      "license": "Apache-2.0",
+      "keywords": [
+        "skali",
+        "workflow",
+        "just",
+        "rust",
+        "tdd",
+        "module-contract"
+      ]
+    },
+    {
+      "name": "skali-dev",
+      "description": "skali plugin - local development version (tracks latest commits)",
+      "source": "./plugins/skali-dev",
+      "author": {
+        "name": "yanctab"
+      },
+      "category": "development",
+      "license": "Apache-2.0",
+      "keywords": [
+        "skali",
+        "development",
+        "local"
+      ]
     }
   ]
 }

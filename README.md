@@ -6,6 +6,8 @@ A Claude Code plugin marketplace hosting tools and workflows for development.
 
 - **[ywflow](https://github.com/yanctab/ywflow-claude-plugin)** — Repeatable, deterministic development workflow for new projects via a Makefile contract
 - **ywflow-dev** — Local development version of ywflow (for plugin developers)
+- **[skali](https://github.com/yanctab/skali-claude-plugin)** — Workflow and guard rails for building skali platform and project repos with coding agents, via the just recipe contract
+- **skali-dev** — Local development version of skali (for plugin developers)
 
 ## Installation
 

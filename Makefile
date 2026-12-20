@@ -1,6 +1,6 @@
 # Makefile
 
-.PHONY: submodules help install
+.PHONY: submodules submodules-latest help install
 
 ## help - show available targets
 help:
@@ -18,5 +18,11 @@ submodules-latest:
 install: submodules-latest
 	@jq -r '.plugins[] | select(.name | endswith("-dev")) | select(.source | type == "string") | .source' .claude-plugin/marketplace.json \
 	  | while IFS= read -r dir; do \
-	      $(MAKE) -C "$$dir" install; \
+	      if [ -f "$$dir/Makefile" ]; then \
+	        $(MAKE) -C "$$dir" install; \
+	      elif [ -f "$$dir/justfile" ]; then \
+	        just --justfile "$$dir/justfile" --working-directory "$$dir" install; \
+	      else \
+	        echo "skip $$dir: no Makefile or justfile"; \
+	      fi; \
 	    done
