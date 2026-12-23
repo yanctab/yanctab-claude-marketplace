@@ -7,6 +7,9 @@
     "name": "yanctab",
     "email": "claude.ai.chasing245@passmail.net"
   },
+  "allowCrossMarketplaceDependenciesOn": [
+    "claude-plugins-official"
+  ],
   "plugins": [
     {
       "name": "ywflow",
@@ -55,7 +58,7 @@
         "source": "github",
         "repo": "yanctab/skali-claude-plugin"
       },
-      "version": "0.1.0",
+      "version": "0.1.2",
       "author": {
         "name": "yanctab"
       },
