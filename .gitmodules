@@ -4,5 +4,5 @@
 	branch = main
 [submodule "plugins/skali-dev"]
 	path = plugins/skali-dev
-	url = https://github.com/yanctab/skali-claude-plugin
+	url = ../skali-claude-plugin
 	branch = main

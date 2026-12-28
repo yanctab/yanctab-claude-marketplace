@@ -105,7 +105,17 @@ To add a new plugin to this marketplace:
 
 Both entries go in the `plugins` array in `.claude-plugin/marketplace.json`.
 
-4. Push the changes to this repository
+4. Open a pull request, and publish it as described below
+
+## Working on This Marketplace
+
+The work is on Gitea, in the project of [skali-factory](https://github.com/yanctab/skali-factory).
+GitHub, where Claude Code installs from, only gets releases:
+
+- `just setup` gets the plugins at their pinned commits
+- `just lint` checks the manifest
+- in skali-factory, `just release skali yanctab-claude-marketplace` publishes
+  `main`. Release `skali-claude-plugin` first when its pin moved.
 
 ## About This Marketplace
 
