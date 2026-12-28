@@ -1,0 +1,22 @@
+name: CI
+
+# The work is on Gitea. just sync in skali-factory puts it on this branch, for a
+# pull request.
+on:
+  push:
+    branches: [candidate]
+
+# the job only reads
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # so that a pinned commit that GitHub does not have is found here
+          submodules: true
+      - uses: extractions/setup-just@dd310ad5a97d8e7b41793f8ef055398d51ad4de6 # v2.0.0
+      - run: just lint

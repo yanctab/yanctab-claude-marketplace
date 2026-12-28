@@ -114,9 +114,9 @@ GitHub, where Claude Code installs from, gets `main` when it is synced:
 
 - `just setup` gets the plugins at their pinned commits
 - `just lint` checks the manifest
-- in skali-factory, `just sync skali yanctab-claude-marketplace` brings `main`
-  there through a pull request. Sync `skali-claude-plugin` first when its pin
-  moved.
+- in skali-factory, `just sync skali yanctab-claude-marketplace` opens a
+  pull request there, which you merge on GitHub. Sync `skali-claude-plugin` first
+  when its pin moved.
 
 ## About This Marketplace
 
