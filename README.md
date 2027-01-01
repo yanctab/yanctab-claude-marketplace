@@ -113,10 +113,57 @@ The work is on Gitea, in the project of [skali-factory](https://github.com/yanct
 GitHub, where Claude Code installs from, gets `main` when it is synced:
 
 - `just setup` gets the plugins at their pinned commits
+- `just update` pulls, then runs `just setup` (see below)
 - `just lint` checks the manifest
+- `just test` runs the lint, and checks the recipes and the manifest
 - in skali-factory, `just sync skali yanctab-claude-marketplace` opens a
   pull request there, which you merge on GitHub. Sync `skali-claude-plugin` first
   when its pin moved.
+
+## Internal Releases of skali
+
+How a change in the skali plugin reaches the sessions of a developer who has
+added this marketplace as a folder. Releases beyond that are not covered here.
+
+1. The pull request of the change is merged to `main` of `skali-claude-plugin`
+   on Gitea.
+2. The orchestrating session opens one pull request in this repo on Gitea that
+   moves the pin of `plugins/skali-dev` to that `main`. It covers all plugin
+   merges since the last bump.
+3. The developer merges it.
+4. The developer runs `just update` in the marketplace folder, the one given to
+   `/plugin marketplace add`, on its `main` branch.
+5. The developer restarts the sessions, or runs `/reload-plugins` in each.
+
+The first time, when the folder has no `update` recipe yet, run
+`git pull && just setup` there.
+
+The version in the plugin's manifest does not have to change for this, and
+`claude plugin update` is not needed.
+
+### Names and versions
+
+The plugin's manifest is named `skali`, and it is the only place with its
+version: the `skali` entry of the marketplace has none. The `skali-dev` entry
+has a name of its own because it is the local development entry: it installs the
+plugin from `plugins/skali-dev` in the marketplace folder, beside the `skali`
+entry that installs from GitHub.
+
+### What the version probe compares
+
+The version probe says whether the sessions run old skills. It compares
+
+- the commit checked out in `plugins/skali-dev` of the marketplace folder, which
+  is the installed `skali-dev`, with
+- the commit that `main` of this repo on Gitea pins for `plugins/skali-dev`.
+
+When the checkout is behind, the command to run is `just update` in the
+marketplace folder, followed by step 5.
+
+It does not go by the version and commit in Claude Code's record of installed
+plugins: with Claude Code 2.1.358 the sessions load `skali-dev` from the folder,
+not from the copy in that record. A merge in the plugin that no bump has pinned
+yet does not count as behind.
 
 ## About This Marketplace
 

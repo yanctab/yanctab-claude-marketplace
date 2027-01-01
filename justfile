@@ -8,9 +8,15 @@ default:
 setup:
     @git submodule sync --quiet && git submodule update --init
 
+# get the merged main and its pinned plugins: for the folder Claude Code has added
+update:
+    git pull
+    just setup
+
 # check the manifest and the plugins it lists
 lint:
     @scripts/lint.sh
 
-# a marketplace has no program to test: the same check as lint
+# check the manifest, and that the recipes do what they say
 test: lint
+    @for t in tests/test-*.sh; do "$t" || exit 1; done
